@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use NeuroMFA in your research, please cite the ICLR 2025 paper below."
+type: software
+title: "NeuroMFA: Neuron-based Multifractal Analysis for Large Language Models"
+authors:
+  - name: NeuroMFA contributors
+repository-code: "https://github.com/joshuaxiao98/Neuron_MFA_LLM"
+url: "https://neuromfa.vercel.app/"
+abstract: >-
+  NeuroMFA tracks the organization of weighted neuron interaction networks
+  across training checkpoints to study self-organization and emergent abilities
+  in large language models.
+keywords:
+  - large language models
+  - emergent abilities
+  - self-organization
+  - multifractal analysis
+  - network science
+  - Pythia
+preferred-citation:
+  type: conference-paper
+  title: "Neuron-based Multifractal Analysis of Neuron Interaction Dynamics in Large Models"
+  authors:
+    - family-names: Xiao
+      given-names: Xiongye
+    - family-names: Ping
+      given-names: Heng
+    - family-names: Zhou
+      given-names: Chenyu
+    - family-names: Cao
+      given-names: Defu
+    - family-names: Li
+      given-names: Yaxing
+    - family-names: Zhou
+      given-names: Yi-Zhuo
+    - family-names: Li
+      given-names: Shixuan
+    - family-names: Kanakaris
+      given-names: Nikos
+    - family-names: Bogdan
+      given-names: Paul
+  year: 2025
+  conference:
+    name: "The Thirteenth International Conference on Learning Representations"
+  collection-title: "The Thirteenth International Conference on Learning Representations"
+  url: "https://openreview.net/forum?id=nt8gBX58Kh"

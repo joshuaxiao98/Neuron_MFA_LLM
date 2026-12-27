@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is emergence in large language models real? | NeuroMFA</title><meta name="description" content="Is LLM emergence a property of the model or the metric? Try a probability experiment and see what NeuroMFA reveals about self-organization in Pythia.">
+<link rel="canonical" href="https://neuromfa.vercel.app/llm-emergence/">
+
+<meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#f6f9fe">
+<meta property="og:type" content="article"><meta property="og:site_name" content="NeuroMFA"><meta property="og:url" content="https://neuromfa.vercel.app/llm-emergence/">
+<meta property="og:title" content="Is emergence in large language models real? | NeuroMFA"><meta property="og:description" content="Is LLM emergence a property of the model or the metric? Try a probability experiment and see what NeuroMFA reveals about self-organization in Pythia.">
+<meta property="og:image" content="https://neuromfa.vercel.app/assets/essay.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NeuroMFA project illustration of a layered network with selected paths highlighted">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://neuromfa.vercel.app/assets/essay.png">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/dm-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Is emergence in large language models real? | NeuroMFA","name":"Is emergence in large language models real? | NeuroMFA","inLanguage":"en","description":"Is LLM emergence a property of the model or the metric? Try a probability experiment and see what NeuroMFA reveals about self-organization in Pythia.","url":"https://neuromfa.vercel.app/llm-emergence/","image":"https://neuromfa.vercel.app/assets/essay.png","author":{"@type":"Organization","name":"NeuroMFA Project","url":"https://neuromfa.vercel.app/"},"citation":{"@type":"ScholarlyArticle","@id":"https://proceedings.iclr.cc/paper_files/paper/2025/hash/6158e152498f8d8b83d14388a7ec1963-Abstract-Conference.html","name":"Neuron-based Multifractal Analysis of Neuron Interaction Dynamics in Large Models","url":"https://openreview.net/forum?id=nt8gBX58Kh","sameAs":["https://arxiv.org/abs/2402.09099","https://proceedings.iclr.cc/paper_files/paper/2025/hash/6158e152498f8d8b83d14388a7ec1963-Abstract-Conference.html"],"encoding":{"@type":"MediaObject","contentUrl":"https://proceedings.iclr.cc/paper_files/paper/2025/file/6158e152498f8d8b83d14388a7ec1963-Paper-Conference.pdf","encodingFormat":"application/pdf"},"author":[{"@type":"Person","name":"Xiongye Xiao"},{"@type":"Person","name":"Heng Ping"},{"@type":"Person","name":"Chenyu Zhou"},{"@type":"Person","name":"Defu Cao"},{"@type":"Person","name":"Yaxing Li"},{"@type":"Person","name":"Yi-Zhuo Zhou"},{"@type":"Person","name":"Shixuan Li"},{"@type":"Person","name":"Nikos Kanakaris"},{"@type":"Person","name":"Paul Bogdan"}],"isPartOf":{"@type":"CreativeWork","name":"The Thirteenth International Conference on Learning Representations (ICLR 2025)"},"datePublished":"2025"},"datePublished":"2026-12-27","mainEntityOfPage":"https://neuromfa.vercel.app/llm-emergence/"}</script>
+<script src="/assets/site.js" defer></script>
+
+</head><body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top"><a class="brand" href="/"><svg width="36" height="36" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true"><path d="M6 11l14 8L34 5M6 29l14-10 14 10M6 11v18M34 5v24" stroke="#3354ca" stroke-width="2.5"/><g fill="#3354ca"><circle cx="6" cy="11" r="4.7"/><circle cx="6" cy="29" r="4.7"/><circle cx="34" cy="5" r="4.7"/><circle cx="34" cy="29" r="4.7"/></g><circle cx="20" cy="19" r="5.8" fill="#ea6125" stroke="white" stroke-width="1.7"/></svg>NeuroMFA</a>
+<nav id="menu" aria-label="Main navigation">
+<a href="/#explore">Explore data</a>
+<a href="/#method">Method</a>
+<a href="/llm-emergence/" aria-current="page">Article</a>
+<a href="/#cite">Cite</a></nav>
+<div class="right"><a class="lang" href="/zh/" lang="zh-Hans">中文</a>
+<a class="code" href="https://github.com/joshuaxiao98/Neuron_MFA_LLM"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M6 7l-5 5 5 5 M18 7l5 5-5 5 M14 4l-4 16"/></svg>GitHub</a><button class="hamb" aria-expanded="false" aria-controls="menu" aria-label="Toggle navigation"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
+<main id="main"><div class="essaytop"><div class="wrap">
+<div class="eyebrow">NeuroMFA <i></i> Technical article</div>
+<h1>Is emergence in large language models real?</h1>
+<p>A structural perspective on what changes during training and what a benchmark can miss.</p>
+<div class="byline"><a href="/">NeuroMFA Project</a><time datetime="2026-12-27">December 27, 2026</time>8 min read</div>
+</div></div>
+<div class="wrap columns"><aside class="toc"><b>In this article</b><a href="#the-product-hypothesis">Why accuracy jumps</a><a href="#what-changed">Changing circuits</a><a href="#neuromfa">Measuring structure</a><a href="#pythia-evidence">Pythia results</a><a href="#a-test-that-could-fail">A test for prediction</a><a href="/#explore" class="file"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 4v16h16M7 14l4-5 4 3 5-8"/></svg>Explore the data</a></aside>
+<article><p>Ask a language model to copy a 20-digit shipment number out of a messy email. It gets 19 digits right. Ask the person waiting for the package how much credit the model deserves.</p>
+
+<p>Zero is a reasonable answer. Now ask a researcher trying to work out when the model learned to copy. Throwing away those 19 correct digits would be a terrible waste of evidence.</p>
+
+<p>Both people care about a real ability. They need different measurements. Much of the debate over emergence in large language models turns on what happens when a score designed for the first question gets used to answer the second.</p>
+
+<p>There is a third question. While the last few errors disappear, what changes inside the model? The <a href="/#method">NeuroMFA study at ICLR 2025</a> offers a way to examine that question even at a fixed parameter count. Its most telling results are the ones where the model’s internal structure and its task scores tell different stories.</p>
+
+<h2 id="the-product-hypothesis">How ten percentage points can yield a tenfold gain</h2>
+
+<p>Suppose that whenever the model has copied the prefix correctly, its chance of getting the next digit right is 80%. Give it the same odds at every position, including the first. Its chance of copying the entire number is 0.8<sup>20</sup>, about <strong>1.15%</strong>. Improve those odds to 90% and the chance of a perfect copy rises to <strong>12.16%</strong>. Across 50 independent emails, the first model has a 56% chance of getting zero perfect scores.</p>
+
+<figure class="mathdemo showjs"><figcaption>How hard is a perfect copy?</figcaption>
+<div class="sl"><label for="digits">Digits <output id="nd" for="digits">20</output></label><input id="digits" min="1" max="50" type="range" value="20"></div>
+<div class="sl"><label for="odds">Per-digit success <output id="np" for="odds">90%</output></label><input id="odds" min="60" max="100" step="1" type="range" value="90"></div>
+<div class="bars" aria-live="polite"><div>Perfect copy <strong id="perfect">12.16%</strong></div><div class="bar"><i id="pbar"></i></div><div>Zero perfect copies in 50 trials <strong id="none">0.15%</strong></div><div class="bar"><i id="zbar"></i></div></div>
+<p>Illustrative calculation with a fixed conditional success rate <em>p</em> and <em>n</em> digits. The bars show <em>p</em><sup>n</sup> and (1 − <em>p</em><sup>n</sup>)<sup>50</sup>.</p></figure>
+
+<p>These are illustrative numbers. The interesting feature of the calculation is that it allows errors to depend on earlier errors. For an exact match, only the path along which every previous digit was correct matters. The probability chain rule gives the product of the conditional probabilities along that path.</p>
+
+<p><a href="https://arxiv.org/pdf/2206.07682">Wei et al. (2022, §5.1)</a> anticipated this problem in the paper that popularized the term <em>emergent abilities</em>. <a href="https://arxiv.org/pdf/2304.15004">Schaeffer, Miranda and Koyejo (2023)</a> showed how much the apparent onset of certain arithmetic abilities changes when the same answers receive partial credit.</p>
+
+<p>The product becomes a scientific hypothesis when it makes a prediction that could fail. For example, measure copying on short strings and use those estimates to predict exact matches on longer ones. If the model starts losing its place at digit 12, extrapolating a constant success rate will fail. Multiplying probabilities measured on the full task after the fact would hide precisely the failure worth studying.</p>
+
+<p>In a <a href="https://arxiv.org/abs/2602.08281">2026 preprint</a>, Wang and colleagues put this idea to a more demanding test. They trained models on single operations and evaluated chains of two to five operations. Products of separately measured step probabilities correlated with success on the full problem. A product can rank problems by difficulty and still give the wrong numerical odds. In a controlled two-hop task, <a href="https://aclanthology.org/2026.findings-emnlp.1523/">Zhang and colleagues</a> found that models could answer each hop separately yet fail to combine them when the second hop fell outside the training distribution.</p>
+
+<h2 id="what-changed">What changed inside the model?</h2>
+
+<p>Consider a second copying problem. A sequence contains <em>A B</em>, followed much later by another <em>A</em>. One way to predict <em>B</em> is to locate the earlier occurrence of <em>A</em> and copy what came next. A model can get better at both operations. It can also learn a way to connect them.</p>
+
+<p>In a <a href="https://arxiv.org/html/2606.25010v1">2026 preprint, Baherwani et al.</a> studied training checkpoints from five Pythia model sizes, with ten initializations per size. On selected prompts the probability assigned to the correct next token rose sharply between checkpoints. The researchers took attention patterns from several heads at the later checkpoint and imposed them on the earlier model for the same input. That intervention recovered much of the gain on the copying example.</p>
+
+<p>The parameter count stayed fixed. The intervention implicated a particular use of attention. Its scope matters, too. The main analysis tracked individual prompts, and the time between checkpoints leaves room for rapid, continuous learning. A universal critical model size would be a much stronger claim.</p>
+
+<p>The reverse can happen as well. <a href="https://aclanthology.org/2026.emnlp-main.732/">Yao et al. (2026)</a> tracked how Pythia models matched English verbs to singular or plural subjects. In Pythia-1B, two early attention heads gave way to a different head as the main carrier of agreement information. By then, accuracy had largely settled. A researcher watching only the score could have missed the reorganization entirely.</p>
+
+<h2 id="neuromfa">How NeuroMFA measures self-organization in LLM weights</h2>
+
+<p>Tracing a circuit usually starts with a behavior worth tracing. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/6158e152498f8d8b83d14388a7ec1963-Abstract-Conference.html">Xiao et al. (ICLR 2025)</a> approached the problem from the other direction. Their method, Neuron-based Multifractal Analysis (NeuroMFA), starts with a checkpoint. How differently are the neighborhoods around individual neurons organized, and how does that variation evolve during training?</p>
+
+<p>In the paper’s directed graph, neurons are nodes. A nonzero weight connecting two neurons becomes an edge of length 1/|<em>w</em><sub>ab</sub>|. Increasing the absolute weight shortens that edge. To find the distance between two neurons, minimize the sum of edge lengths plus a penalty for the number of hops over all directed paths connecting them. Section 4 uses a penalty of <em>k</em><sup>5</sup> for a path with <em>k</em> edges. In attention layers, the analysis uses the learned query, key and value projections. The graph discards weight signs and contains no record of which tokens attended to which others on a given prompt. The <a href="https://github.com/joshuaxiao98/Neuron_MFA_LLM#working-with-pythia-checkpoints">public implementation</a> uses direct edge distances and omits the path search and penalty, a distinction that matters for replication.</p>
+
+<p>Pick a neuron and expand a radius around it. Count the neighbors within reach. Doubling the radius might bring most of one neuron’s neighborhood into reach while barely changing the count around another. A single average growth rate would erase that distinction.</p>
+
+<p>NeuroMFA divides each count by the size of that neuron’s neighborhood. It then raises these fractions to a power <em>q</em> and sums across neurons. Large positive powers emphasize neighborhoods with large fractions already in reach. Negative powers emphasize small, nonzero fractions. For each <em>q</em>, the authors fit a line to the log of that sum against the log of the radius divided by the maximum radius. The slope describes scaling over the range of radii sampled. A Legendre transform converts those slopes into a multifractal spectrum, <em>f</em>(α).</p>
+
+<p>The paper summarizes the spectrum by its peak location α<sub>0</sub> and its width <em>w</em> = α<sub>max</sub> − α<sub>min</sub>. Its proposed structural proxy for emergence at training step <em>t</em> is <a href="https://arxiv.org/html/2402.09099v7#S3.E12">Equation 12</a>.</p>
+
+<p class="equation"><em>E</em>(<em>t</em>) = [<em>w</em>(<em>t</em>) / <em>w</em>(0)] × log[α<sub>0</sub>(0) / α<sub>0</sub>(<em>t</em>)]</p>
+
+<p>The authors interpret a leftward shift of the peak as increasing regularity and a widening spectrum as increasing heterogeneity. The product makes a specific choice. If the peak stays exactly where it began, the score is zero even if the width doubles. Two checkpoints with identical <em>E</em> can therefore have quite different spectra. Keeping both components makes that difference visible.</p>
+
+<h2 id="pythia-evidence">Where the Pythia curves part company</h2>
+
+<p>The <a href="https://proceedings.mlr.press/v202/biderman23a.html">Pythia suite</a> makes it possible to compare many snapshots of the same training run. In <a href="https://arxiv.org/html/2402.09099v7#S4.F6">Figure 6</a> of the NeuroMFA paper, <em>E</em> broadly tracks the early rise and later slowdown of LAMBADA and PIQA accuracy in the 160M, 1.4B and 2.8B models. The researchers averaged ten graph samples of 64 nodes per layer. Those samples measure variability in estimating structure from a checkpoint. They all share the same trained weights.</p>
+
+<figure class="compare"><figcaption>One training run, two different outcomes</figcaption><table>
+<thead><tr><th>Pythia-1B</th><th>Step 3,000</th><th>Step 53,000</th></tr></thead>
+<tbody><tr><th>Structural <em>E</em></th><td>0.23</td><td>0.72</td></tr>
+<tr><th>SciQ</th><td>71%</td><td>84%</td></tr><tr><th>WSC</th><td>37%</td><td>37%</td></tr></tbody></table>
+<p>Values from Table 7. <a href="/#explore">Explore all ten checkpoints</a>.</p></figure>
+
+<p>Look at <a href="https://arxiv.org/html/2402.09099v7#A4.T7">Appendix D.2, Table 7</a>. Between steps 3,000 and 53,000 in Pythia-1B, <em>E</em> rose from 0.23 to 0.72. Science question accuracy on SciQ rose from 71% to 84%. Over the same interval, Winograd Schema Challenge (WSC) accuracy was 37% at both endpoints. A reader who knew only the change in <em>E</em> would have little basis for predicting which task improved.</p>
+
+<p>Training time alone could explain some of the agreement between curves. A useful structural measurement should earn its place by telling us something we could not already infer from the step number, the loss and the model’s recent behavior.</p>
+
+<h2 id="a-test-that-could-fail">Can structure predict future copying performance?</h2>
+
+<p>Here is a prospective test. Train multiple models of the same size from independent initializations. At a preselected checkpoint, forecast each run’s mean log probability of the correct continuation on fresh repeated sequences 5,000 updates later. Reserve entire runs for testing. Keep the repeated token pairs in the final evaluation separate from those used to estimate current skill.</p>
+
+<p>Give a baseline forecaster the training step, validation loss, recent task scores and short-sequence copying performance. Give a second forecaster the same inputs plus the history of <em>E</em>. Compare their absolute forecast errors in pairs, with one vote per independent run. Repeat the comparison using the two spectrum components separately. Before examining the test runs, decide how much of a reduction in mean absolute error would justify measuring structure. Bootstrap the paired error reductions across independent test runs. If the lower bound of the 95% interval falls short of that threshold, withhold the claim that structure adds useful predictive information for this skill.</p>
+
+<p>There is also a cheap control. In <a href="https://arxiv.org/html/1706.03762v7#S3.SS2">standard dot-product attention</a>, double a head’s query projection and halve its key projection, including any corresponding biases. Every query–key dot product stays the same. Verify that the logits agree to numerical precision, then recompute the spectrum with the same sampled neurons. Apply the same rescaling at initialization and at the checkpoint under study. If the structural score moves substantially, the measurement is sensitive to how the same computation is written in the weights.</p>
+
+<p>Return to the shipment number. A customer can check whether the copy is usable in seconds. The harder scientific question is whether anything measured inside the model could have told us, five thousand updates earlier, which training run would copy the sequence more reliably.</p>
+<div class="original"><div class="eyebrow">Research paper</div><a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/6158e152498f8d8b83d14388a7ec1963-Abstract-Conference.html">Neuron-based Multifractal Analysis of Neuron Interaction Dynamics in Large Models</a><p>Xiao et al. · ICLR 2025</p>
+<div class="links"><a href="/#cite">Cite the paper</a><a href="https://github.com/joshuaxiao98/Neuron_MFA_LLM">Source code</a><a href="/pythia.csv">Checkpoint data</a></div></div></article></div></main><footer><div class="wrap foot"><a class="brand" href="/"><svg width="36" height="36" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true"><path d="M6 11l14 8L34 5M6 29l14-10 14 10M6 11v18M34 5v24" stroke="#3354ca" stroke-width="2.5"/><g fill="#3354ca"><circle cx="6" cy="11" r="4.7"/><circle cx="6" cy="29" r="4.7"/><circle cx="34" cy="5" r="4.7"/><circle cx="34" cy="29" r="4.7"/></g><circle cx="20" cy="19" r="5.8" fill="#ea6125" stroke="white" stroke-width="1.7"/></svg>NeuroMFA</a><a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/6158e152498f8d8b83d14388a7ec1963-Abstract-Conference.html">ICLR 2025</a><a href="https://github.com/joshuaxiao98/Neuron_MFA_LLM">GitHub</a><a href="https://xiongyexiao.com/">Xiongye Xiao</a><a href="https://dual.xiongyexiao.com/">DUAL Lab</a></div></footer></body></html>

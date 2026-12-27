@@ -1,0 +1,352 @@
+{
+  "source": {
+    "title": "Neuron-based Multifractal Analysis of Neuron Interaction Dynamics in Large Models",
+    "citation": "Xiao et al., ICLR 2025, Appendix D.2, Tables 7–8, p. 43",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/6158e152498f8d8b83d14388a7ec1963-Paper-Conference.pdf#page=43",
+    "page": 43,
+    "tables": {
+      "7": "Pythia-1B",
+      "8": "Pythia-1.4B"
+    },
+    "checkpointLabel": "Epochs",
+    "structuralMetric": "Degree of Emergence",
+    "reportedDecimalPlaces": 2,
+    "notes": [
+      "Model assignments follow the table captions. The reference order in the text on p. 40 is reversed.",
+      "The first two table columns are 0 and 512. Figure 24 uses 1 and 500.",
+      "Both tables report the same LAMBADA values to two decimal places."
+    ]
+  },
+  "benchmarks": [
+    "WSC",
+    "LogiQA",
+    "SciQ",
+    "LAMBADA",
+    "ARC-easy",
+    "ARC-challenge",
+    "PIQA",
+    "Winogrande"
+  ],
+  "rows": [
+    {
+      "model": "Pythia-1B",
+      "table": 7,
+      "checkpoint": 0,
+      "E": 0,
+      "scores": {
+        "WSC": 0.63,
+        "LogiQA": 0.21,
+        "SciQ": 0.22,
+        "LAMBADA": 0,
+        "ARC-easy": 0.26,
+        "ARC-challenge": 0.22,
+        "PIQA": 0.53,
+        "Winogrande": 0.49
+      }
+    },
+    {
+      "model": "Pythia-1B",
+      "table": 7,
+      "checkpoint": 512,
+      "E": 0,
+      "scores": {
+        "WSC": 0.63,
+        "LogiQA": 0.18,
+        "SciQ": 0.27,
+        "LAMBADA": 0,
+        "ARC-easy": 0.29,
+        "ARC-challenge": 0.18,
+        "PIQA": 0.54,
+        "Winogrande": 0.47
+      }
+    },
+    {
+      "model": "Pythia-1B",
+      "table": 7,
+      "checkpoint": 1000,
+      "E": 0,
+      "scores": {
+        "WSC": 0.37,
+        "LogiQA": 0.23,
+        "SciQ": 0.47,
+        "LAMBADA": 0.08,
+        "ARC-easy": 0.32,
+        "ARC-challenge": 0.18,
+        "PIQA": 0.57,
+        "Winogrande": 0.49
+      }
+    },
+    {
+      "model": "Pythia-1B",
+      "table": 7,
+      "checkpoint": 3000,
+      "E": 0.23,
+      "scores": {
+        "WSC": 0.37,
+        "LogiQA": 0.2,
+        "SciQ": 0.71,
+        "LAMBADA": 0.33,
+        "ARC-easy": 0.42,
+        "ARC-challenge": 0.19,
+        "PIQA": 0.6,
+        "Winogrande": 0.51
+      }
+    },
+    {
+      "model": "Pythia-1B",
+      "table": 7,
+      "checkpoint": 13000,
+      "E": 0.53,
+      "scores": {
+        "WSC": 0.37,
+        "LogiQA": 0.22,
+        "SciQ": 0.8,
+        "LAMBADA": 0.47,
+        "ARC-easy": 0.48,
+        "ARC-challenge": 0.21,
+        "PIQA": 0.66,
+        "Winogrande": 0.52
+      }
+    },
+    {
+      "model": "Pythia-1B",
+      "table": 7,
+      "checkpoint": 23000,
+      "E": 0.65,
+      "scores": {
+        "WSC": 0.38,
+        "LogiQA": 0.24,
+        "SciQ": 0.82,
+        "LAMBADA": 0.53,
+        "ARC-easy": 0.51,
+        "ARC-challenge": 0.22,
+        "PIQA": 0.66,
+        "Winogrande": 0.53
+      }
+    },
+    {
+      "model": "Pythia-1B",
+      "table": 7,
+      "checkpoint": 53000,
+      "E": 0.72,
+      "scores": {
+        "WSC": 0.37,
+        "LogiQA": 0.23,
+        "SciQ": 0.84,
+        "LAMBADA": 0.57,
+        "ARC-easy": 0.53,
+        "ARC-challenge": 0.24,
+        "PIQA": 0.69,
+        "Winogrande": 0.51
+      }
+    },
+    {
+      "model": "Pythia-1B",
+      "table": 7,
+      "checkpoint": 73000,
+      "E": 0.73,
+      "scores": {
+        "WSC": 0.37,
+        "LogiQA": 0.24,
+        "SciQ": 0.86,
+        "LAMBADA": 0.58,
+        "ARC-easy": 0.55,
+        "ARC-challenge": 0.24,
+        "PIQA": 0.69,
+        "Winogrande": 0.54
+      }
+    },
+    {
+      "model": "Pythia-1B",
+      "table": 7,
+      "checkpoint": 103000,
+      "E": 0.72,
+      "scores": {
+        "WSC": 0.37,
+        "LogiQA": 0.22,
+        "SciQ": 0.85,
+        "LAMBADA": 0.62,
+        "ARC-easy": 0.56,
+        "ARC-challenge": 0.24,
+        "PIQA": 0.7,
+        "Winogrande": 0.54
+      }
+    },
+    {
+      "model": "Pythia-1B",
+      "table": 7,
+      "checkpoint": 143000,
+      "E": 0.71,
+      "scores": {
+        "WSC": 0.37,
+        "LogiQA": 0.21,
+        "SciQ": 0.87,
+        "LAMBADA": 0.62,
+        "ARC-easy": 0.58,
+        "ARC-challenge": 0.24,
+        "PIQA": 0.7,
+        "Winogrande": 0.53
+      }
+    },
+    {
+      "model": "Pythia-1.4B",
+      "table": 8,
+      "checkpoint": 0,
+      "E": 0,
+      "scores": {
+        "WSC": 0.53,
+        "LogiQA": 0.23,
+        "SciQ": 0.23,
+        "LAMBADA": 0,
+        "ARC-easy": 0.26,
+        "ARC-challenge": 0.23,
+        "PIQA": 0.52,
+        "Winogrande": 0.48
+      }
+    },
+    {
+      "model": "Pythia-1.4B",
+      "table": 8,
+      "checkpoint": 512,
+      "E": 0,
+      "scores": {
+        "WSC": 0.63,
+        "LogiQA": 0.18,
+        "SciQ": 0.24,
+        "LAMBADA": 0,
+        "ARC-easy": 0.28,
+        "ARC-challenge": 0.19,
+        "PIQA": 0.54,
+        "Winogrande": 0.5
+      }
+    },
+    {
+      "model": "Pythia-1.4B",
+      "table": 8,
+      "checkpoint": 1000,
+      "E": 0.01,
+      "scores": {
+        "WSC": 0.42,
+        "LogiQA": 0.21,
+        "SciQ": 0.44,
+        "LAMBADA": 0.08,
+        "ARC-easy": 0.32,
+        "ARC-challenge": 0.18,
+        "PIQA": 0.56,
+        "Winogrande": 0.51
+      }
+    },
+    {
+      "model": "Pythia-1.4B",
+      "table": 8,
+      "checkpoint": 3000,
+      "E": 0.3,
+      "scores": {
+        "WSC": 0.37,
+        "LogiQA": 0.22,
+        "SciQ": 0.69,
+        "LAMBADA": 0.33,
+        "ARC-easy": 0.43,
+        "ARC-challenge": 0.19,
+        "PIQA": 0.61,
+        "Winogrande": 0.53
+      }
+    },
+    {
+      "model": "Pythia-1.4B",
+      "table": 8,
+      "checkpoint": 13000,
+      "E": 0.43,
+      "scores": {
+        "WSC": 0.37,
+        "LogiQA": 0.22,
+        "SciQ": 0.83,
+        "LAMBADA": 0.47,
+        "ARC-easy": 0.52,
+        "ARC-challenge": 0.22,
+        "PIQA": 0.67,
+        "Winogrande": 0.52
+      }
+    },
+    {
+      "model": "Pythia-1.4B",
+      "table": 8,
+      "checkpoint": 23000,
+      "E": 0.54,
+      "scores": {
+        "WSC": 0.37,
+        "LogiQA": 0.2,
+        "SciQ": 0.84,
+        "LAMBADA": 0.53,
+        "ARC-easy": 0.54,
+        "ARC-challenge": 0.22,
+        "PIQA": 0.68,
+        "Winogrande": 0.52
+      }
+    },
+    {
+      "model": "Pythia-1.4B",
+      "table": 8,
+      "checkpoint": 53000,
+      "E": 0.65,
+      "scores": {
+        "WSC": 0.35,
+        "LogiQA": 0.21,
+        "SciQ": 0.86,
+        "LAMBADA": 0.57,
+        "ARC-easy": 0.57,
+        "ARC-challenge": 0.24,
+        "PIQA": 0.71,
+        "Winogrande": 0.56
+      }
+    },
+    {
+      "model": "Pythia-1.4B",
+      "table": 8,
+      "checkpoint": 73000,
+      "E": 0.65,
+      "scores": {
+        "WSC": 0.37,
+        "LogiQA": 0.22,
+        "SciQ": 0.86,
+        "LAMBADA": 0.58,
+        "ARC-easy": 0.6,
+        "ARC-challenge": 0.26,
+        "PIQA": 0.71,
+        "Winogrande": 0.56
+      }
+    },
+    {
+      "model": "Pythia-1.4B",
+      "table": 8,
+      "checkpoint": 103000,
+      "E": 0.65,
+      "scores": {
+        "WSC": 0.39,
+        "LogiQA": 0.22,
+        "SciQ": 0.86,
+        "LAMBADA": 0.62,
+        "ARC-easy": 0.61,
+        "ARC-challenge": 0.27,
+        "PIQA": 0.73,
+        "Winogrande": 0.56
+      }
+    },
+    {
+      "model": "Pythia-1.4B",
+      "table": 8,
+      "checkpoint": 143000,
+      "E": 0.68,
+      "scores": {
+        "WSC": 0.44,
+        "LogiQA": 0.22,
+        "SciQ": 0.87,
+        "LAMBADA": 0.62,
+        "ARC-easy": 0.62,
+        "ARC-challenge": 0.27,
+        "PIQA": 0.72,
+        "Winogrande": 0.57
+      }
+    }
+  ]
+}
