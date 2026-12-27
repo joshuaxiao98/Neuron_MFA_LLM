@@ -71,7 +71,7 @@
   const boundary=svg.querySelectorAll('ellipse')[1];
   // Compare the same number of outgoing edges with a second distribution
   // of illustrative weights. These counts are separate from the Pythia tables.
-  const compare = el('compare'), curves = el('curves'), label = el('compare-text');
+  const compare = el('compare'), curves = el('curves'), single = el('single');
   const distancesA=nodes.map(n=>n.d).sort((a,b)=>a-b);
   const distancesB=distancesA.map(d=>1+9*Math.pow((d-1)/9,2.15));
   const countAt=(distances,r)=>distances.reduce((n,x)=>n+(x<=r),0);
@@ -109,21 +109,22 @@
     return countB;
   }
   let comparing=false;
-  function changeView(){
-    const show = !comparing;
+  function changeView(show){
+    if (show === comparing) return;
     comparing = show;
 
     svg.style.visibility=show?'hidden':'visible';
     curves.style.visibility=show?'visible':'hidden';
     el('other').hidden=!show;
     el('normal').hidden=show;
-    label.textContent=show?(zh?'查看神经元 A':'Show neuron A'):(zh?'比较两个神经元':'Compare neurons');
-    el('fixed').textContent=show?(zh?'合成示例，各 654 条出边':'Synthetic · 654 edges each'):(zh?'合成权重示例':'Synthetic weights');
+    single.setAttribute('aria-pressed',String(!show));
+    compare.setAttribute('aria-pressed',String(show));
     update();
     el('neighborhoodstatus').textContent=input.getAttribute('aria-valuetext');
   }
-  compare.addEventListener('click',changeView);
-  compare.hidden=false;
+  single.addEventListener('click',()=>changeView(false));
+  compare.addEventListener('click',()=>changeView(true));
+  el('views').hidden=false;
 
 
   let timer, last=1;
