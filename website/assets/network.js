@@ -1,84 +1,143 @@
-/* A deterministic schematic. Coordinates and edges are illustrative. */
+/* A one-hop star with illustrative weights. Each plotted radius is
+   d = 1 / abs(weight) + 1. The final 1 is the penalty for a single hop. */
 (function () {
   'use strict';
-  function scene(tilt, twist, line, dot) {
-    let seed=33;
-    function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;}
-    const a=tilt, cos=Math.cos, sin=Math.sin, groups=[], colors=['#5846b7','#6146dd','#4b5de2','#366aec','#177dda','#009eae','#007f88'];
-    for (let i=0;i<7;i++){
-      const points=[], r=[174,154,121,94,115,156,175][i];
-      const b=(i-3)*82;
-      for(let j=0;j<200;j++){
-        const u=(j%40)*Math.PI/20+twist+i*.13;
-        const v=(.34+.157*Math.floor(j/40))*(1+.065*sin(3*u+2*i*.7));
-        const y=r*cos(u)*v, z=r*sin(u)*v;
-        const x=b+sin(u*2+1.3*i)*v*14+z*.06;
-        const X=x*cos(a)+z*sin(a),Z=-x*sin(a)+z*cos(a);
-        const Y=y+34*sin((i-3)*.96)+Z*.18;
-        const adj=1+Z/1800;
-        points.push({x:380+(X*.947+Y*.32)*adj*.95,y:246+(Y*.947-X*.32)*adj*.915,z:Z,c:colors[i],
-          r:(.72+Math.pow(rand(),4)*2.65)*(1+Z/670),hi:j===90||j===95||j===143});
-      }
-      groups.push(points);
-    }
-    for(let i=0;i<7;i++){
-      const points=groups[i],next=groups[i+1];
-      for(let j=0;j<points.length;j++){
-        const p=points[j],front=(p.z+300)/600;
-        line(p,points[Math.floor(j/40)*40+(j+1)%40],p.c,.62,.19+.37*front);
-        if(j>=40)line(p,points[j-40],p.c,.45,.18+.12*front);
-        if(!next)continue;
-        for(let h=0;h<4;h++){
-          const near=(j+Number(h!==0)*Math.round((rand()-.5)*(h===1?8:47))+200)%200;
-          const k=h===3?Math.floor(rand()*200):near;
-          line(p,next[k],p.c,h===0?.74:.42,(h===0?.19:h===1?.11:.055)*(1+.5*front));
-        }
-      }
-    }
-    for(let i=0;i<7;i++){
-      for(const p of groups[i]){
-        const op=Math.min(1,.7+p.z/720);
-        if(p.r>2.6)dot(p,p.r*1.83,p.c,.12);
-        dot(p,p.r,p.c,op);
-      }
-    }
-    // An example set of highlighted connections, unrelated to the data below.
-    const ids=[[149,189],[142,103,110],[93,134],[93],[125,126,168],[120,163,165,78],[116,119,160,161]];
-    for(let i=0;i<7;i++)for(const j of ids[i]){
-      if(i>0)for(const k of ids[i-1])line(groups[i][j],groups[i-1][k],'#ef631c',1.55,.88);
-    }
-    for(let i=0;i<7;i++)for(const j of ids[i]){
-      const p=groups[i][j];dot(p,10,'#ff8946',.18);dot(p,5.2,'#fff',1);dot(p,4.1,'#ef601b',1);
+  const tau = Math.PI * 2;
+  let seed = 137;
+  function random() {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  const nodes = [];
+  for (let arm = 0; arm < 40; arm++) {
+    const theta = arm * tau / 40 + random() * .084;
+    const outer = .72 + .23 * random() + .045 * Math.sin(theta * 5);
+    const count = 8 + Math.round(random() * 16);
+    for (let i = 0; i < count; i++) {
+      const a = theta + (random() - .5) * (arm % 3 === 0 ? .026 : .144);
+      const d = 10 * (.125 + (outer - .125) * Math.pow(random(), .48));
+      const weight = 1 / (d - 1);
+      const dist = 1 / Math.abs(weight) + 1;
+      const r = .9 + 2.6 * Math.pow(random(), 3);
+      nodes.push({a, d:dist, size:r});
     }
   }
-  if(typeof module!=='undefined'){module.exports=scene;return;}
-  const el=document.getElementById('neuron');if(!el)return;
-  const c=el.getContext('2d');if(!c)return;
-  const draw=()=>{
-    c.clearRect(0,0,760,520);
-    scene(angle,twist,(p,q,col,s,a)=>{
-      c.globalAlpha=a;c.strokeStyle=col;c.lineWidth=s;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(q.x,q.y);c.stroke();
-    },(p,r,col,a)=>{c.globalAlpha=a;c.fillStyle=col;c.beginPath();c.arc(p.x,p.y,r,0,Math.PI*2);c.fill()});
+  const coord = (a, d) => {
+    const x = 28.3 * Math.cos(a) * d, y = 14.45 * Math.sin(a) * d;
+    return [(321 + .966*x + .259*y).toFixed(2), (180 - .259*x + .966*y).toFixed(2)];
   };
-  let angle=.47,twist=0,last=null,pending=false;
-  function update(dx,dy){
-    angle=Math.min(1.38,Math.max(-1.38,angle+dx*.006));twist+=dy*.009;
-    if(!pending){pending=true;requestAnimationFrame(()=>{draw();pending=false})}
+  nodes.forEach(n => { n.p = coord(n.a,n.d); });
+  nodes.sort((a,b)=>a.p[1]-b.p[1]);
+  const ring = (d,style) => `<ellipse transform="rotate(-15 321 180)" cx="321" cy="180" rx="${28.3*d}" ry="${14.45*d}" ${style}/>`;
+  const ray = node => 'M321 180L'+node.p.join(' ');
+  function paint(radius, live=false) {
+    const on=nodes.filter(n=>n.d<=radius),off=nodes.filter(n=>n.d>radius);
+    let html=ring(10,'stroke="#a8b0b3" stroke-dasharray="1 5" fill="none"') +
+      ring(radius,'fill="#e56c20" fill-opacity=".046" stroke="#bd4b14" stroke-width="1.15"');
+    for(let d=2;d<10;d+=2) html+=ring(d,'fill="none" stroke="#53626a" stroke-width=".55" opacity=".33"');
+    for(let i=0;i<120;i++) {
+      let a=i*tau/120;
+      html+='<path stroke="#6e7c83" opacity=".7" stroke-width=".65" d="M'+coord(a,10.12).join(' ')+' L'+coord(a,i%5?10.23:10.43).join(' ')+'"/>';
+    }
+    if (live) {
+      for (const n of nodes) {
+        html+='<path fill="none" stroke="#43525a" stroke-width=".56" opacity=".22" d="'+ray(n)+'"/>';
+      }
+    } else for (const [list,col,opacity] of [[off,'#43525a',.23],[on,'#c05214',.41]]) {
+      for (let i=0;i<list.length;i+=7) {
+        html+='<path fill="none" stroke="'+col+'" stroke-width=".59" opacity="'+opacity+'" d="'+list.slice(i,i+7).map(ray).join('')+'"/>';
+      }
+    }
+    for (const n of nodes) {
+      const fill=n.d<=radius?(n.size>2.4?'#aa3607':'#df6020'):(n.size>2.4?'#37474e':'#63727b');
+      html+='<circle cx="'+n.p[0]+'" cy="'+n.p[1]+'" r="'+n.size.toFixed(2)+'" fill="'+fill+'" stroke="#fafafa" stroke-width=".5"/>';
+    }
+    const end=coord(Math.PI,radius);
+    html+='<path stroke="#fbf7f2" stroke-width="4" d="M321 180L'+end.join(' ')+'"/>';
+    html+='<path stroke="#712e10" stroke-width="1.25" d="M321 180L'+end.join(' ')+'"/>';
+    html+='<circle cx="'+end[0]+'" cy="'+end[1]+'" r="4.5" fill="#fff" stroke="#943c13" stroke-width="2"/>';
+    html+='<circle cx="321" cy="180" r="6.8" fill="#18272d" stroke="white" stroke-width="2"/>';
+    return {html, count:on.length, total:nodes.length};
   }
-  c.scale(2,2);draw();el.hidden=false;
-  document.getElementById('poster').hidden=true;
-  document.getElementById('rotation').hidden=false;
-  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);last=e;});
-  el.addEventListener('pointermove',e=>{
-    if(last && last.pointerId===e.pointerId){update(e.clientX-last.clientX,e.clientY-last.clientY);last=e;}
+  if (typeof module !== 'undefined') {module.exports=paint;return;}
+  const el = id => document.getElementById(id);
+  const input=el('radius'), svg=el('graph'),button=el('play');
+  if (!input || !svg) return;
+  const zh=document.documentElement.lang.startsWith('zh');
+  // Keep the SVG geometry in place while the reader moves the radius.
+  svg.innerHTML=paint(1,true).html;
+  const dots=svg.querySelectorAll('circle');
+  const lines=svg.querySelectorAll('path');
+  const boundary=svg.querySelectorAll('ellipse')[1];
+  let timer, last=1;
+  function applyRadius(radius) {
+    let count=0;
+    const tip=coord(Math.PI,radius);
+    boundary.setAttribute('rx',28.3*radius);
+    boundary.setAttribute('ry',14.45*radius);
+    for(const path of [lines[lines.length-1],lines[lines.length-2]]) {
+      path.setAttribute('d','M321 180L'+tip.join(' '));
+    }
+    dots[nodes.length].setAttribute('cx',tip[0]);
+    dots[nodes.length].setAttribute('cy',tip[1]);
+    nodes.forEach((n,i) => {
+      const hit=n.d<=radius;
+      if(hit) count++;
+      if(hit===(n.d<=last)) return;
+      dots[i].setAttribute('fill',hit?(n.size>2.4?'#aa3607':'#df6020'):(n.size>2.4?'#37474e':'#63727b'));
+      const line=lines[lines.length-2-nodes.length+i];
+      line.setAttribute('stroke',hit?'#c05214':'#43525a');
+      line.setAttribute('opacity',hit?'.41':'.22');
+    });
+    last=radius;
+    return {count, total:nodes.length};
+  }
+  function update(){
+    const d=+input.value;
+    const result=applyRadius(d);
+    el('radval').textContent=d.toFixed(1);
+    el('reached').textContent=result.count;
+    el('size').textContent=result.total;
+    input.setAttribute('aria-valuetext',zh?('半径 '+d.toFixed(1)+'，覆盖 '+result.count+' 个邻居'):('Radius '+d.toFixed(1)+', '+result.count+' neighbors'));
+  }
+  function pause(){
+    clearInterval(timer);timer=null;
+    button.setAttribute('aria-label',zh?'播放半径变化':'Play radius sweep');
+    button.classList.remove('playing');
+  }
+  button.addEventListener('click',()=>{
+    if(timer){pause();return;}
+    button.classList.add('playing');
+    button.setAttribute('aria-label',zh?'暂停':'Pause radius sweep');
+    input.value=1; update();
+    timer=setInterval(()=>{
+      input.value=(+input.value+.1).toFixed(1);
+      update();
+      if (+input.value>=10) pause();
+    },90);
   });
-  el.addEventListener('lostpointercapture',()=>{last=null;});
-  el.addEventListener('keydown',e=>{
-    const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowDown:[0,24],ArrowUp:[0,-24]}[e.key];
-    if(d){e.preventDefault();update(...d);}
-    if(e.key==='Home'){e.preventDefault();reset();}
+  input.addEventListener('input',()=>{pause();update()});
+  function setFromPoint(e){
+    const t=svg.getBoundingClientRect();
+    const x=(e.clientX-t.left)*640/t.width-321;
+    const y=(e.clientY-t.top)*360/t.height-180;
+    input.value=Math.hypot((x*.966-y*.259)/28.3,(y*.966+x*.259)/14.45).toFixed(1);
+    pause();update();
+  }
+  let pointer;
+  svg.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    pointer=e.pointerId;svg.setPointerCapture(pointer);
   });
-  function reset(){angle=.47;twist=0;update(0,0)}
-  document.querySelector('#rotate').addEventListener('click',()=>update(angle>1?-210:50,32));
-  document.querySelector('#restore').addEventListener('click',reset);
+  svg.addEventListener('pointermove',e=>{
+    if(pointer===e.pointerId)setFromPoint(e);
+  });
+  svg.addEventListener('pointerup',e=>{if(pointer===e.pointerId)setFromPoint(e);pointer=null;});
+  svg.addEventListener('lostpointercapture',()=>{pointer=null;});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+  if('IntersectionObserver' in window) new IntersectionObserver(entries=>{
+    if(!entries[0].isIntersecting)pause();
+  }).observe(svg);
+  update();
+  el('controls').hidden=false;
 })();

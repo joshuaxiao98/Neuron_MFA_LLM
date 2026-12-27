@@ -1,12 +1,12 @@
 # NeuroMFA · A structural view of emergence in large language models
 
-**How does a language model's internal organization change as its task performance improves?** NeuroMFA (Neuron-based Multifractal Analysis) studies emergent abilities by tracking the structure of a model's weights across training checkpoints. This lets us investigate self-organization while holding the model architecture and parameter count fixed.
+NeuroMFA (Neuron-based Multifractal Analysis) uses a model’s weights to study self-organization during training. How closely does its internal structure track the emergence of new abilities?
 
-[Project](https://neuromfa.vercel.app/) · [LLM emergence explained](https://neuromfa.vercel.app/llm-emergence/) · [ICLR 2025 paper](https://proceedings.iclr.cc/paper_files/paper/2025/hash/6158e152498f8d8b83d14388a7ec1963-Abstract-Conference.html) · [OpenReview](https://openreview.net/forum?id=nt8gBX58Kh) · [arXiv](https://arxiv.org/abs/2402.09099) · [Citation](#citation)
-
-[![NeuroMFA interactive project page](website/assets/cover.png)](https://neuromfa.vercel.app/)
+[Project](https://neuromfa.vercel.app/) · [LLM emergence explained](https://neuromfa.vercel.app/llm-emergence/) · [ICLR 2025 paper](https://proceedings.iclr.cc/paper_files/paper/2025/hash/6158e152498f8d8b83d14388a7ec1963-Abstract-Conference.html) · [OpenReview](https://openreview.net/forum?id=nt8gBX58Kh) · [arXiv](https://arxiv.org/abs/2402.09099) · [Python example](#try-equation-12) · [Citation](#citation)
 
 **Explore the data.** In Pythia-1B, between steps 3,000 and 53,000, the structural index rose from 0.23 to 0.72. SciQ accuracy rose from 71% to 84%, while WSC accuracy was 37% at both endpoints. [Compare eight tasks across ten checkpoints](https://neuromfa.vercel.app/#explore) or download the [CSV](website/pythia.csv). The [JSON](website/pythia.json) includes source notes for Appendix D.2, Tables 7 and 8. The [website](website/) is a standalone static site.
+
+[![Pythia-1B from step 3,000 to 53,000. E and SciQ rose while WSC ended at the same accuracy.](website/assets/results.svg)](https://neuromfa.vercel.app/#explore)
 
 ## What does NeuroMFA measure?
 
@@ -110,7 +110,7 @@ From the repository root, serve [website/](website/) as the web root. No build s
 python3 -m http.server 8000 --bind 127.0.0.1 --directory website
 ```
 
-Open [the local homepage](http://127.0.0.1:8000/) or [the article](http://127.0.0.1:8000/llm-emergence/). The network illustration is schematic. The data explorer displays the published table values, including rounding. The site bundles [DM Sans under the SIL Open Font License](website/assets/OFL.txt).
+Open [the local homepage](http://127.0.0.1:8000/) or [the article](http://127.0.0.1:8000/llm-emergence/). The interactive illustration counts one-hop neighbors at a chosen graph distance using synthetic weights. The data explorer displays the published table values, including rounding. The site includes Figure 4 from the paper and subsets of [Source Sans 3](website/assets/sourcesans3-OFL.txt) and [Source Serif 4](website/assets/sourceserif4-OFL.txt) under the SIL Open Font License.
 
 ## Citation
 
