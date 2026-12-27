@@ -7,7 +7,7 @@
 <meta property="og:type" content="article"><meta property="og:site_name" content="NeuroMFA"><meta property="og:url" content="https://neuromfa.vercel.app/llm-emergence/">
 <meta property="og:title" content="Is emergence in large language models real? | NeuroMFA"><meta property="og:description" content="Is LLM emergence a property of the model or the metric? Try a probability experiment and see what NeuroMFA reveals about self-organization in Pythia.">
 <meta property="og:image" content="https://neuromfa.vercel.app/assets/essay.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NeuroMFA project diagram of a neuron and its weighted neighborhood">
+<meta property="og:image:alt" content="For a 20-digit copy, increasing conditional per-digit accuracy from 80% to 90% raises exact match from 1.15% to 12.16%.">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://neuromfa.vercel.app/assets/essay.png">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/sourcesans3.woff" as="font" type="font/woff" crossorigin>
@@ -40,8 +40,8 @@
 <p>Suppose that whenever the model has copied the prefix correctly, its chance of getting the next digit right is 80%. Give it the same odds at every position, including the first. Its chance of copying the entire number is 0.8<sup>20</sup>, about <strong>1.15%</strong>. Improve those odds to 90% and the chance of a perfect copy rises to <strong>12.16%</strong>. Across 50 independent emails, the first model has a 56% chance of getting zero perfect scores.</p>
 
 <figure class="mathdemo showjs"><figcaption>How hard is a perfect copy?</figcaption>
-<div class="sl"><label for="digits">Digits <output id="nd" for="digits">20</output></label><input id="digits" min="1" max="50" type="range" value="20"></div>
-<div class="sl"><label for="odds">Per-digit success <output id="np" for="odds">90%</output></label><input id="odds" min="60" max="100" step="1" type="range" value="90"></div>
+<div class="sl"><label for="digits">Digits <span id="nd" class="output" aria-hidden="true">20</span></label><input id="digits" min="1" max="50" type="range" value="20"></div>
+<div class="sl"><label for="odds">Per-digit success <span id="np" class="output" aria-hidden="true">90%</span></label><input id="odds" min="60" max="100" step="1" type="range" value="90"></div>
 <div class="bars" aria-live="polite"><div>Perfect copy <strong id="perfect">12.16%</strong></div><div class="bar"><i id="pbar"></i></div><div>Zero perfect copies in 50 trials <strong id="none">0.15%</strong></div><div class="bar"><i id="zbar"></i></div></div>
 <p>Illustrative calculation with a fixed conditional success rate <em>p</em> and <em>n</em> digits. The bars show <em>p</em><sup>n</sup> and (1 − <em>p</em><sup>n</sup>)<sup>50</sup>.</p></figure>
 

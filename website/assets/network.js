@@ -69,6 +69,63 @@
   const dots=svg.querySelectorAll('circle');
   const lines=svg.querySelectorAll('path');
   const boundary=svg.querySelectorAll('ellipse')[1];
+  // Compare the same number of outgoing edges with a second distribution
+  // of illustrative weights. These counts are separate from the Pythia tables.
+  const compare = el('compare'), curves = el('curves'), label = el('compare-text');
+  const distancesA=nodes.map(n=>n.d).sort((a,b)=>a-b);
+  const distancesB=distancesA.map(d=>1+9*Math.pow((d-1)/9,2.15));
+  const countAt=(distances,r)=>distances.reduce((n,x)=>n+(x<=r),0);
+  const toX=d=>62+510*(d-1)/9, toY=v=>291-230*v/nodes.length;
+  function stair(ds) {
+    return 'M62 291'+ds.map((d,i)=>'H'+toX(d).toFixed(2)+'V'+toY(i+1).toFixed(2)).join('')+'H572';
+  }
+  const grid = [0,200,400,654].map(k=>'<path d="M62 '+toY(k)+'H572" stroke="#bec7c8" stroke-dasharray="4 5"/><text x="50" y="'+(toY(k)+6)+'" text-anchor="end">'+k+'</text>').join('');
+  const ticks = [1,2,4,6,8,10].map(k=>'<text x="'+toX(k)+'" y="317" text-anchor="middle">'+k+'</text>').join('');
+  curves.innerHTML=`<g font-family="inherit" font-size="19" fill="#435055">
+   <text x="62" y="33" fill="#202729" font-weight="600">${zh?'邻居数':'Neighbors'}</text>
+   <path d="M220 26h48" stroke="#a73f0c" stroke-width="3"/>
+   <circle cx="244" cy="26" r="6" fill="#a73f0c"/>
+   <text x="279" y="33" fill="#a73f0c" font-weight="590">${zh?'神经元 A':'Neuron A'}</text>
+   <path d="M409 26h48" stroke="#116968" stroke-width="3" stroke-dasharray="8 3"/>
+   <rect x="427" y="20" width="12" height="12" fill="#116968"/>
+   <text x="468" y="33" fill="#116968" font-weight="590">${zh?'神经元 B':'Neuron B'}</text>
+   ${grid}${ticks}
+   <text x="317" y="347" text-anchor="middle">${zh?'半径':'Radius'}</text>
+   <path d="${stair(distancesB)}" stroke="#116968" stroke-width="2.8" fill="none" stroke-dasharray="8 3"/>
+   <path d="${stair(distancesA)}" stroke="#ae4312" stroke-width="2.8" fill="none"/>
+   <path id="guide" stroke="#46535a" stroke-width="1.3"/>
+   <rect id="bdot" width="14" height="14" fill="#116968" stroke="#fff" stroke-width="2"/>
+   <circle id="adot" r="5.5" fill="#ae4312" stroke="#fff" stroke-width="2"/>
+  </g>`;
+  function updateCurves(r,countA) {
+    const countB=countAt(distancesB,r);
+    const x=toX(r);
+    el('guide').setAttribute('d','M'+x+' 58V291');
+    el('adot').setAttribute('cx',x);
+    el('adot').setAttribute('cy',toY(countA));
+    el('bdot').setAttribute('x',x-7);
+    el('bdot').setAttribute('y',toY(countB)-7);
+    el('othercount').textContent=countB;
+    return countB;
+  }
+  let comparing=false;
+  function changeView(){
+    const show = !comparing;
+    comparing = show;
+
+    svg.style.visibility=show?'hidden':'visible';
+    curves.style.visibility=show?'visible':'hidden';
+    el('other').hidden=!show;
+    el('normal').hidden=show;
+    label.textContent=show?(zh?'查看神经元 A':'Show neuron A'):(zh?'比较两个神经元':'Compare neurons');
+    el('fixed').textContent=show?(zh?'合成示例，各 654 条出边':'Synthetic · 654 edges each'):(zh?'合成权重示例':'Synthetic weights');
+    update();
+    el('neighborhoodstatus').textContent=input.getAttribute('aria-valuetext');
+  }
+  compare.addEventListener('click',changeView);
+  compare.hidden=false;
+
+
   let timer, last=1;
   function applyRadius(radius) {
     let count=0;
@@ -95,12 +152,17 @@
   function update(){
     const d=+input.value;
     const result=applyRadius(d);
+    const b=updateCurves(d,result.count);
+    el('firstcount').textContent=result.count;
     el('radval').textContent=d.toFixed(1);
     el('reached').textContent=result.count;
     el('size').textContent=result.total;
-    input.setAttribute('aria-valuetext',zh?('半径 '+d.toFixed(1)+'，覆盖 '+result.count+' 个邻居'):('Radius '+d.toFixed(1)+', '+result.count+' neighbors'));
+    if(comparing){
+      input.setAttribute('aria-valuetext',(zh?'半径 ':'Radius ')+d.toFixed(1)+', A '+result.count+', B '+b);
+    } else input.setAttribute('aria-valuetext',zh?('半径 '+d.toFixed(1)+'，覆盖 '+result.count+' 个邻居，共 '+result.total+' 个'):('Radius '+d.toFixed(1)+', '+result.count+' of '+result.total+' neighbors'));
   }
-  function pause(){
+  function pause(announce=true){
+    if(timer && announce)el('neighborhoodstatus').textContent=input.getAttribute('aria-valuetext');
     clearInterval(timer);timer=null;
     button.setAttribute('aria-label',zh?'播放半径变化':'Play radius sweep');
     button.classList.remove('playing');
@@ -109,35 +171,54 @@
     if(timer){pause();return;}
     button.classList.add('playing');
     button.setAttribute('aria-label',zh?'暂停':'Pause radius sweep');
-    input.value=1; update();
+    if(+input.value>=10 || !button.dataset.started) input.value=1;
+    button.dataset.started='yes'; update();
     timer=setInterval(()=>{
       input.value=(+input.value+.1).toFixed(1);
       update();
       if (+input.value>=10) pause();
     },90);
   });
-  input.addEventListener('input',()=>{pause();update()});
+  input.addEventListener('input',()=>{pause(false);update()});
   function setFromPoint(e){
-    const t=svg.getBoundingClientRect();
+    const t=e.currentTarget.getBoundingClientRect();
     const x=(e.clientX-t.left)*640/t.width-321;
     const y=(e.clientY-t.top)*360/t.height-180;
-    input.value=Math.hypot((x*.966-y*.259)/28.3,(y*.966+x*.259)/14.45).toFixed(1);
-    pause();update();
+    input.value=(e.currentTarget===curves? 1+(x+321-62)*9/510:Math.hypot((x*.966-y*.259)/28.3,(y*.966+x*.259)/14.45)).toFixed(1);
+    pause(false);update();
   }
-  let pointer;
-  svg.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary||e.button!==0)return;
-    pointer=e.pointerId;svg.setPointerCapture(pointer);
+  for (const panel of [svg,curves]) {
+  let drag;
+  panel.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary || e.button!==0) return;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,dragging:false};
+    panel.setPointerCapture(e.pointerId);
   });
-  svg.addEventListener('pointermove',e=>{
-    if(pointer===e.pointerId)setFromPoint(e);
+  panel.addEventListener('pointermove',e=>{
+    if(!drag || drag.id!==e.pointerId) return;
+    if(!drag.dragging){
+      const dx=Math.abs(e.clientX-drag.x),dy=Math.abs(e.clientY-drag.y);
+      if(Math.max(dx,dy)<7)return;
+      if(e.pointerType!=='mouse' && dy>=dx){drag=null;return;}
+      drag.dragging=true;
+    }
+    setFromPoint(e);
   });
-  svg.addEventListener('pointerup',e=>{if(pointer===e.pointerId)setFromPoint(e);pointer=null;});
-  svg.addEventListener('lostpointercapture',()=>{pointer=null;});
+  panel.addEventListener('pointerup',e=>{
+    if(!drag || drag.id!==e.pointerId)return;
+    if(drag.dragging || Math.abs(drag.y-e.clientY)<7){
+      setFromPoint(e);
+      el('neighborhoodstatus').textContent=input.getAttribute('aria-valuetext');
+    }
+    drag=null;
+  });
+  ['pointercancel','lostpointercapture'].forEach(t=>panel.addEventListener(t,()=>{drag=null;}));
+  }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
   if('IntersectionObserver' in window) new IntersectionObserver(entries=>{
     if(!entries[0].isIntersecting)pause();
   }).observe(svg);
   update();
+  el('poster').hidden=true;
   el('controls').hidden=false;
 })();

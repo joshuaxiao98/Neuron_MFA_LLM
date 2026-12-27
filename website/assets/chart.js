@@ -9,6 +9,9 @@
 
   const { model, task, plot, step } = ui;
   const finding = document.getElementById('finding');
+  const status = document.getElementById('chartstatus');
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  if (!finding || !prev || !next) return;
   const intro = finding.innerHTML;
   const data = JSON.parse(ui.records.textContent);
   const percent = n => Math.round(n * 100) + '%';
@@ -20,6 +23,21 @@
   const y = n => top + (1 - n) * (height - 32 - top);
   const fmt = n => +n.toFixed(2);
   const values = r => [r.E, r.scores.SciQ, r.scores[task.value]];
+  let ready = false, announcement;
+
+  // Keep rapid changes silent until the user settles on a checkpoint.
+  function announceSelection() {
+    if (!ready || !status) return;
+    clearTimeout(announcement);
+    announcement = setTimeout(() => {
+      const label = ui.stepval.textContent;
+      const scores = [`E ${ui.struct.textContent}`, `SciQ ${ui.sciq.textContent}`,
+        `${task.value} ${ui.score.textContent}`];
+      status.textContent = zh
+        ? `${model.value}，第 ${label} 步，${scores.join('，')}。`
+        : `${model.value}, step ${label}, ${scores.join(', ')}.`;
+    }, 200);
+  }
 
   function draw() {
     if (!rows || !rows.length) return;
@@ -108,9 +126,15 @@
     ui.struct.textContent = row.E.toFixed(2);
     ui.sciq.textContent = percent(row.scores.SciQ);
     ui.score.textContent = percent(row.scores[task.value]);
-    prev.disabled = +step.value === 0;
-    next.disabled = +step.value === rows.length-1;
+    const firstStep = +step.value === 0, lastStep = +step.value === rows.length - 1;
+    // Move focus before disabling its current owner at either endpoint.
+    if ((firstStep && document.activeElement === prev) || (lastStep && document.activeElement === next)) {
+      step.focus({ preventScroll: true });
+    }
+    prev.disabled = firstStep;
+    next.disabled = lastStep;
     draw();
+    announceSelection();
   }
 
   function load() {
@@ -163,13 +187,13 @@
   }
   model.addEventListener('change', load);
   task.addEventListener('change', load);
-  const prev=document.getElementById('prev'),next=document.getElementById('next');
   prev.addEventListener('click',()=>{step.value=+step.value-1;update();});
   next.addEventListener('click',()=>{step.value=+step.value+1;update();});
   step.addEventListener('change', update);
   step.value = 6;
   task.value = 'WSC';
   load();
+  ready = true;
   if (typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(() => {
       if (plot.clientWidth !== width || plot.clientHeight !== height) draw();
